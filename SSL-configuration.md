@@ -16,14 +16,14 @@ Here is a high level architecture of how this will work:
 - An app that acts as a reverse proxy to the running instance
 - SSL enabled for the app
 
-The following is the script. It is not meant to be run unattended. Understand each line individually before executing it.
+The following script is not meant to be run unattended. Understand each line individually before executing it.
 
 ```bash
 # create the DB instance
 dokku surrealdb:create lollipop
 
 # expose the app
-dokku surrealdb:expose lollipop 3030 # this can be any free port you want
+dokku surrealdb:expose lollipop 3030 # this can be any free port you want, omitting it will assign a random port
 
 # setup the app that acts as a reverse proxy (taken from https://dokku.com/docs/networking/network/#routing-an-app-to-a-known-ipport-combination)
 dokku apps:create lollipop
